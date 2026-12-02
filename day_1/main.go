@@ -11,22 +11,22 @@ var counts map[string]int = make(map[string]int)
 
 func main() {
 	readLineByLine("data.txt", func(line string) { counts[line]++ } );
-	max1, max2, max3 := 0, 0, 0;
+	max1, max2, max3 := 999, 999, 999;
 	value1, value2, value3 := "", "", "";
 	for key, count := range counts {
-		if count > max1 {
+		if count < max1 {
 			max3 = max2
 			value3 = value2
 			max2 = max1
 			value2 = value1
 			max1 = count
 			value1 = key
-		} else if count > max2 {
+		} else if count < max2 {
 			max3 = max2
 			value3 = value2
 			max2 = count
 			value2 = key
-		} else if count > max3 {
+		} else if count < max3 {
 			max3 = count
 			value3 = key
 		}
